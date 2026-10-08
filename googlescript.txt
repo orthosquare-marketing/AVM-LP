@@ -33,7 +33,8 @@ var LEAD_FIELDS = [
   "li_fat_id",
   "twclid",
   "referrer",
-  "landing_page"
+  "landing_page",
+  "consent"
 ];
 
 function doPost(e) {
@@ -73,7 +74,8 @@ function doPost(e) {
       li_fat_id: valueOrBlank_(params.li_fat_id),
       twclid: valueOrBlank_(params.twclid),
       referrer: valueOrBlank_(params.referrer),
-      landing_page: valueOrBlank_(params.landing_page)
+      landing_page: valueOrBlank_(params.landing_page),
+      consent: valueOrBlank_(params.consent)
     };
 
     // One cell per existing column; anything the form doesn't own stays blank.

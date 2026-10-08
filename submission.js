@@ -119,6 +119,18 @@
           return;
         }
 
+        const consentBox = form.querySelector('input[name="consent"]');
+        if (consentBox && !consentBox.checked) {
+          setStatus(
+            statusEl,
+            "Please accept the privacy policy and consent to be contacted.",
+            true
+          );
+          isSubmitting = false;
+          disableForm(form, false);
+          return;
+        }
+
         const body = new URLSearchParams();
         for (const [k, v] of fd.entries()) body.append(k, v);
 

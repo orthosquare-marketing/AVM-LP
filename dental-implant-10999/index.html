@@ -43,7 +43,10 @@
     .consult-input::placeholder { color: #9a9a9a; }
     .consult-input:focus { border-color: #362997; box-shadow: 0 0 0 3px rgba(0, 86, 183, 0.1); }
     .consult-form-title { display: none; }
-    .consult-consent { display: none; }
+    .consult-consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 2px; cursor: pointer; text-align: left; }
+    .consult-consent input { flex: 0 0 auto; width: 15px; height: 15px; margin: 2px 0 0; accent-color: #ed1c24; }
+    .consult-consent span { font-size: 12px; line-height: 1.4; color: #566166; }
+    .consult-consent a { text-decoration: underline; color: inherit; }
     .consultation-form { display: grid; gap: 30px; width: 100%; }
     .desktop-form-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 28px; }
     .desktop-form-grid input { grid-column: span 2; }
@@ -673,11 +676,11 @@
               <input class="consult-input" id="mobile-email" name="mobileEmail" placeholder="Email" autocomplete="email" type="email" />
               <input class="consult-input" id="mobile-phone" name="mobilePhoneNumber" placeholder="Mobile Number" inputmode="tel" autocomplete="tel" type="tel" maxlength="10" />
               <input class="consult-input" id="mobile-pin" name="mobilePinCode" placeholder="Pincode" inputmode="numeric" autocomplete="postal-code" type="text" maxlength="6" />
-              <label class="consult-consent" for="mobile-consent">
-                <input id="mobile-consent" name="mobileConsent" type="checkbox" />
-                <span>I agree to be contacted by the AVM Smiles team regarding my consultation request.</span>
-              </label>
             </div>
+            <label class="consult-consent" for="consent-consultation">
+              <input id="consent-consultation" name="consent" value="yes" type="checkbox" required />
+              <span>I agree to be contacted by the AVM Smiles team regarding my consultation request and accept the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+            </label>
             <p id="consultation-form-status" class="m-0 hidden text-[12px] font-bold text-heroRed"></p>
             <button class="consult-submit" type="submit">Book an Appointment <span>&rarr;</span></button>
           </form>
@@ -1083,8 +1086,8 @@
     <!-- Mobile sticky CTA -->
     <div class="mobile-sticky-cta">
       <a href="#modal-form">Claim Offer Now <span class="text-xl ml-2">&rarr;</span></a>
-      <a class="mobile-sticky-cta__icon mobile-sticky-cta__wa" aria-label="Chat on WhatsApp" href="https://wa.me/919136312060?text=Hi%20Orthosquare%21%20%F0%9F%91%8B%0AI%20want%20to%20book%20my%20FREE%20dental%20consultation%20%2B%20X-ray%2F3D%20scan%20%F0%9F%A6%B7%0A%0AMy%20Details%3A%0AName%3A%0APhone%20Number%3A%0AArea%20%26%20PIN%20Code%3A%0ADental%20Concern%20%28if%20any%29%3A%0APreferred%20Date%20%26%20Time%3A" rel="noopener noreferrer" target="_blank"><img alt="" aria-hidden="true" height="32" width="32" src="assets/whatsapp.svg" /></a>
-      <a class="mobile-sticky-cta__icon mobile-sticky-cta__call" aria-label="Call now" href="tel:9372952158"><svg aria-hidden="true" height="22" width="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg></a>
+      <a class="mobile-sticky-cta__icon mobile-sticky-cta__wa" aria-label="Chat on WhatsApp" href="https://wa.me/919372952158?text=Hi%20Orthosquare%21%20%F0%9F%91%8B%0AI%20want%20to%20book%20my%20FREE%20dental%20consultation%20%2B%20X-ray%2F3D%20scan%20%F0%9F%A6%B7%0A%0AMy%20Details%3A%0AName%3A%0APhone%20Number%3A%0AArea%20%26%20PIN%20Code%3A%0ADental%20Concern%20%28if%20any%29%3A%0APreferred%20Date%20%26%20Time%3A" rel="noopener noreferrer" target="_blank"><img alt="" aria-hidden="true" height="32" width="32" src="assets/whatsapp.svg" /></a>
+      <a class="mobile-sticky-cta__icon mobile-sticky-cta__call" aria-label="Call now" href="tel:+919372952158"><svg aria-hidden="true" height="22" width="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg></a>
     </div>
 
     <!-- Floating WhatsApp button (mobile) -->
@@ -1095,7 +1098,11 @@
       <a href="#modal-form">Claim Offer Now</a>
     </div>
 
-    <footer class="bg-[#f7f9fc] px-[24px] py-[22px] pb-[80px] md:pb-[80px] text-center text-[12px] text-[#566166]"></footer>
+    <footer class="bg-[#f7f9fc] px-[24px] py-[22px] pb-[80px] md:pb-[80px] text-center text-[12px] text-[#566166]">
+      <a href="tel:+919372952158" class="underline">+91 93729 52158</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/privacy-policy" class="underline">Privacy Policy</a>
+    </footer>
   </main>
 
   <!-- ============ MODAL ============ -->
@@ -1114,6 +1121,10 @@
         <input class="w-full h-[48px] border border-gray-300 rounded-lg px-4 py-2 text-[#08213f] text-sm focus:border-[#362997] focus:outline-none focus:ring-2 focus:ring-[#362997]/15 bg-white shadow-sm placeholder:text-gray-400" id="modal-email" name="email" placeholder="Email ID" autocomplete="email" type="email" required />
         <input class="w-full h-[48px] border border-gray-300 rounded-lg px-4 py-2 text-[#08213f] text-sm focus:border-[#362997] focus:outline-none focus:ring-2 focus:ring-[#362997]/15 bg-white shadow-sm placeholder:text-gray-400" id="modal-phone" name="phoneNumber" placeholder="Contact Number (10-digits)" inputmode="tel" autocomplete="tel" type="tel" maxlength="10" required />
         <input class="w-full h-[48px] border border-gray-300 rounded-lg px-4 py-2 text-[#08213f] text-sm focus:border-[#362997] focus:outline-none focus:ring-2 focus:ring-[#362997]/15 bg-white shadow-sm placeholder:text-gray-400" id="modal-pin" name="pinCode" placeholder="PIN Code" inputmode="numeric" autocomplete="postal-code" type="text" maxlength="6" required />
+        <label class="consult-consent" for="consent-modal">
+          <input id="consent-modal" name="consent" value="yes" type="checkbox" required />
+          <span>I agree to be contacted by the AVM Smiles team regarding my consultation request and accept the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+        </label>
         <p id="modal-lead-status" class="hidden text-xs font-bold text-[#ED1C2A]"></p>
         <button type="submit" class="w-full h-[52px] bg-[#ED1C2A] text-white font-bold text-lg rounded-xl flex items-center justify-center gap-2 hover:bg-[#d0151c] active:scale-[0.98] transition-all shadow-[0_4px_6px_rgba(237,28,42,0.2)]">Talk to an Implant Expert <span class="text-xl">&rarr;</span></button>
       </form>
@@ -1166,6 +1177,7 @@
       body.append("date", new Date().toISOString());
       body.append("sheet_tab", "dental-Implant");
       body.append("treatment", "dental implants");
+      body.append("consent", values.consent ? "yes" : "");
       var p = new URLSearchParams(location.search);
       ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) { body.append(k, p.get(k) || ""); });
       // Ad-platform click ids, so the lead can be imported back as an offline
@@ -1189,7 +1201,7 @@
       if (!emailPattern.test(values.email)) return "Please enter a valid email address.";
       if (!phonePattern.test(values.phone)) return "Please enter a valid 10-digit mobile number.";
       if (!pinPattern.test(values.pincode)) return "Please enter a valid 6-digit pin code.";
-      if (values.consentRequired && !values.consent) return "Please agree to be contacted before submitting.";
+      if (!values.consent) return "Please accept the privacy policy and consent to be contacted.";
       return "";
     }
     function wireForm(formId, statusId, getValues) {
@@ -1227,17 +1239,15 @@
       });
     }
     function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    function checked(id) { var el = document.getElementById(id); return !!(el && el.checked); }
     wireForm("consultation", "consultation-form-status", function () {
-      var consentEl = document.getElementById("mobile-consent");
       return {
         firstName: val("desktop-first-name") || val("mobile-first-name"),
         lastName: val("desktop-last-name") || val("mobile-last-name"),
         email: val("desktop-email") || val("mobile-email"),
         phone: val("desktop-phone") || val("mobile-phone"),
         pincode: val("desktop-pin") || val("mobile-pin"),
-        // The consent box only renders on mobile, so it can only gate the mobile form.
-        consentRequired: !!(consentEl && consentEl.offsetParent),
-        consent: !!(consentEl && consentEl.checked)
+        consent: checked("consent-consultation")
       };
     });
     wireForm("modal-lead-form", "modal-lead-status", function () {
@@ -1246,7 +1256,8 @@
         lastName: val("modal-last-name"),
         email: val("modal-email"),
         phone: val("modal-phone"),
-        pincode: val("modal-pin")
+        pincode: val("modal-pin"),
+        consent: checked("consent-modal")
       };
     });
 

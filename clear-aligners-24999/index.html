@@ -1037,7 +1037,7 @@
     </style>
 
     <section class="lead" id="book" style="scroll-margin-top: 20px;">
-        <a class="lead__call" href="tel:9372952158" aria-label="Call now">
+        <a class="lead__call" href="tel:+919372952158" aria-label="Call now">
             <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" />
             </svg>
@@ -1103,8 +1103,13 @@
                         <input type="hidden" name="sheet_tab" value="clear-aligners" />
                         <input type="hidden" name="treatment" value="clear aligner" />
 
+                        <label for="consent-desktop" style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;font-size:12px;line-height:1.4;color:#566166;text-align:left;cursor:pointer">
+                            <input type="checkbox" id="consent-desktop" name="consent" value="yes" required style="flex:0 0 auto;width:14px;height:14px;margin:2px 0 0;accent-color:#DF2028">
+                            <span>I agree to be contacted by AVMSmiles about my consultation and accept the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Privacy Policy</a>.</span>
+                        </label>
+
                         <button type="submit" class="lead__btn">Book Free Consultation</button>
-                       
+
                         <p id="implant-lead-status" class="lead__status"></p>
                     </form>
 
@@ -1172,6 +1177,11 @@
                         <input type="hidden" name="date" value="" />
                         <input type="hidden" name="sheet_tab" value="clear-aligners" />
                         <input type="hidden" name="treatment" value="clear aligner" />
+
+                        <label for="consent-mobile" style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;font-size:12px;line-height:1.4;color:#566166;text-align:left;cursor:pointer">
+                            <input type="checkbox" id="consent-mobile" name="consent" value="yes" required style="flex:0 0 auto;width:14px;height:14px;margin:2px 0 0;accent-color:#DF2028">
+                            <span>I agree to be contacted by AVMSmiles about my consultation and accept the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Privacy Policy</a>.</span>
+                        </label>
 
                         <button type="submit" class="lead__btn">Book Free Consultation</button>
                         <p id="implant-lead-status-mobile" class="lead__status"></p>
@@ -4695,6 +4705,12 @@
             }
         }
     </style>
+
+    <footer style="padding:32px 5%;text-align:center;font-size:14px;color:#566166">
+        <a href="tel:+919372952158" style="color:inherit;text-decoration:underline">+91 93729 52158</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/privacy-policy" style="color:inherit;text-decoration:underline">Privacy Policy</a>
+    </footer>
 
     <script src="../submission.js" defer></script>
 </body>
