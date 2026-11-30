@@ -23,7 +23,7 @@
     d = d || {};
     function line(label, v) { return label + ':' + (v ? ' ' + v : ''); }
     return [
-      'Hi AVMSmiles! \uD83D\uDC4B',
+      'Hi there! \uD83D\uDC4B',
       'I want to book my FREE dental consultation + X-ray/3D scan \uD83E\uDDB7',
       '',
       'My Details:',
