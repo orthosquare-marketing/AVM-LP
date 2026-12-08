@@ -23,7 +23,7 @@
   function problem(v) {
     if (!v.firstName) return ["firstName", "Please enter your first name."];
     if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return ["email", "Please enter a valid email address."];
-    if (!/^[6-9]\d{9}$/.test(v.phone)) return ["phone", "Please enter a valid 10-digit mobile number."];
+    if (!/^\d{10}$/.test(v.phone)) return ["phone", "Please enter a valid 10-digit mobile number."];
     if (!/^[1-9]\d{5}$/.test(v.pincode)) return ["pincode", "Please enter a valid 6-digit PIN code."];
     if (!v.consent) return ["consent", "Please accept the privacy policy and consent to be contacted."];
     return null;

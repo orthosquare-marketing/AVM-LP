@@ -127,7 +127,7 @@
           "zip"
         ]),
       treatment: extra.treatment || val(form, "treatment") || "",
-      sheet_tab: val(form, "sheet_tab") || "",
+      sheet_tab: val(form, "sheet_tab") || (form && form.dataset.sheetTab) || "",
       utm_source: val(form, "utm_source") || params.get("utm_source") || "",
       utm_medium: val(form, "utm_medium") || params.get("utm_medium") || "",
       utm_campaign:
