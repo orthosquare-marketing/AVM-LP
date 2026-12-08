@@ -1,0 +1,9 @@
+<!-- See the note in step-build.svg: drawn to match the three supplied journey
+     icons until the designer's own "Reveal" icon arrives. -->
+<svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20 40.5C20 39.1193 21.1193 38 22.5 38H63.5C64.8807 38 66 39.1193 66 40.5V44C66 55.598 56.598 65 45 65H41C29.402 65 20 55.598 20 44V40.5Z" fill="#f3f2fb" stroke="#362997" stroke-width="2.74286"/>
+  <path opacity="0.3" d="M26 43.5H60V44C60 52.5604 53.0604 59.5 44.5 59.5H41.5C32.9396 59.5 26 52.5604 26 44V43.5Z" stroke="#6a5fc4" stroke-width="1.52381"/>
+  <path d="M34 44.5C34 47.5 36 50 39 50M52 44.5C52 47.5 50 50 47 50" stroke="#362997" stroke-width="2.4381" stroke-linecap="round"/>
+  <path d="M25.5 20L27 25.5L32.5 27L27 28.5L25.5 34L24 28.5L18.5 27L24 25.5L25.5 20Z" fill="#362997"/>
+  <path d="M60.5 24L61.6 28L65.5 29.1L61.6 30.2L60.5 34.2L59.4 30.2L55.5 29.1L59.4 28L60.5 24Z" fill="#6a5fc4"/>
+</svg>

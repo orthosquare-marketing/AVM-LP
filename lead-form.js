@@ -1,8 +1,8 @@
 /**
- * Lead forms on /implant-10999 (the form under the hero and the popup).
+ * Lead forms on /implant-10999 and /aligners-24999 (the form under the hero and the popup).
  *
- * Same endpoint, sheet tab, attribution and `form_submitted` event as the other
- * implant pages. The event fires only after the sheet confirms the lead, and the
+ * Each form names its sheet tab and treatment: data-sheet-tab, data-treatment.
+ * Same endpoint, attribution and `form_submitted` event as the other pages. The event fires only after the sheet confirms the lead, and the
  * visitor then goes to /thank-you.
  */
 (function () {
@@ -29,14 +29,14 @@
     return null;
   }
 
-  function postLead(v) {
+  function postLead(v, form) {
     var params = new URLSearchParams(location.search);
     var body = new URLSearchParams();
     ["firstName", "lastName", "email", "phone", "pincode"].forEach(function (k) { body.append(k, v[k]); });
     body.append("consent", "yes");
     body.append("date", new Date().toISOString());
-    body.append("sheet_tab", "dental-Implant");
-    body.append("treatment", "dental implants");
+    body.append("sheet_tab", form.dataset.sheetTab);
+    body.append("treatment", form.dataset.treatment);
     UTM_KEYS.forEach(function (k) { body.append(k, params.get(k) || ""); });
     if (window.AVMAttribution) {
       var ids = window.AVMAttribution.get();
@@ -112,7 +112,7 @@
       if (value("hp_leave_blank")) return; // hidden field: only a bot fills it
 
       setBusy(true);
-      postLead(values)
+      postLead(values, form)
         .then(function () {
           form.dataset.submitted = ""; // tells the popup not to open by itself again
           if (!window.AVMTracking) return;
@@ -120,7 +120,7 @@
           return window.AVMTracking.formSubmitted(form, {
             form_name: "lead form",
             form_location: form.dataset.location,
-            treatment: "dental implants",
+            treatment: form.dataset.treatment,
             values: values
           }).catch(function () {});
         })

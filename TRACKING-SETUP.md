@@ -11,7 +11,7 @@ field) and `gtm.formSubmit` (fires on the attempt, including ones that fail) —
 neither is safe as a conversion trigger.
 
 Pages wired up: `/`, `/clear-aligner-24999`, `/clear-aligner-29999`,
-`/clear-aligners-24999`, `/dental-implant-10999`, `/dental-implant-14999`, `/implant-10999`,
+`/clear-aligners-24999`, `/dental-implant-10999`, `/dental-implant-14999`, `/implant-10999`, `/aligners-24999`,
 plus a replay safety net on `/thank-you`.
 
 ### Event payload
