@@ -1,0 +1,11 @@
+<!-- ASSET GAP: the five journey icons in the aligner design were supplied as
+     three files (Scan, Plan, Align). This and step-reveal.svg are drawn to
+     match them — same 86x86 box, same #362997 hairline on a #f3f2fb fill, same
+     0.3-opacity secondary stroke — so the row reads as one set. Replace with
+     the designer's own the moment they land. -->
+<svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22.5 30.5C22.5 27.4624 24.9624 25 28 25H58C61.0376 25 63.5 27.4624 63.5 30.5V49C63.5 56.732 57.232 63 49.5 63H36.5C28.768 63 22.5 56.732 22.5 49V30.5Z" fill="#f3f2fb" stroke="#362997" stroke-width="2.74286"/>
+  <path opacity="0.3" d="M28.5 32.5H57.5V48.5C57.5 53.7467 53.2467 58 48 58H38C32.7533 58 28.5 53.7467 28.5 48.5V32.5Z" stroke="#6a5fc4" stroke-width="1.52381"/>
+  <path d="M34 38V47M43 38V49M52 38V47" stroke="#362997" stroke-width="2.4381" stroke-linecap="round"/>
+  <path d="M62 18V28M57 23H67" stroke="#362997" stroke-width="2.4381" stroke-linecap="round"/>
+</svg>
