@@ -11,8 +11,15 @@
  * variable) and pre-hashed with SHA-256 (for a tag configured with hashed
  * inputs).
  *
+ * The event itself is pushed on /thank-you (see replayPending): the landing
+ * page saves it to sessionStorage and redirects, and the thank-you page pushes
+ * it once, so the conversion tags run on a page that stays open and are never
+ * cut off by the redirect. Only if storage is unavailable is it pushed on the
+ * landing page instead, waiting up to REDIRECT_TIMEOUT_MS for the tags.
+ *
  * Usage: window.AVMTracking.formSubmitted(form, { form_name: "..." })
  *          .then(function () { window.location.href = THANK_YOU_URL; });
+ *        On /thank-you: window.AVMTracking.replayPending();
  */
 (function (w, d) {
   var EVENT_NAME = "form_submitted";
@@ -227,15 +234,20 @@
       .then(function (hashes) {
         var payload = buildEvent(lead, meta, hashes);
 
-        // Remembered so the thank-you page can fire a backup conversion if the
-        // tags here never confirmed before the redirect.
+        // Hand the event to the thank-you page, which pushes it once the page
+        // has loaded and stays open, so every conversion tag can finish
+        // ("Succeeded" in Tag Assistant) instead of being cut off by the
+        // redirect. Nothing is pushed here, so each lead is counted once.
         try {
           w.sessionStorage.setItem(
             PENDING_KEY,
             JSON.stringify({ payload: payload, at: new Date().getTime() })
           );
+          if (w.sessionStorage.getItem(PENDING_KEY)) {
+            return Promise.resolve(payload);
+          }
         } catch (err) {
-          /* storage disabled - the primary push below still runs */
+          /* storage disabled - fall back to pushing on this page below */
         }
 
         return new Promise(function (resolve) {
@@ -261,9 +273,10 @@
   }
 
   /**
-   * Thank-you page safety net: replays `form_submitted` only when the landing
-   * page pushed it but GTM never confirmed the tags fired before navigation.
-   * The lead_id is unchanged, so the conversion can be deduplicated.
+   * Thank-you page: pushes the `form_submitted` event the landing page saved
+   * just before redirecting, exactly once (it is removed as it is read, so a
+   * reload or a later visit fires nothing). The event keeps the landing page's
+   * page_path / page_location and adds thank_you_location.
    */
   function replayPending() {
     var raw;
@@ -283,14 +296,12 @@
     }
     if (!stored || !stored.payload) return null;
     // Only a redirect that just happened counts; anything older is stale.
-    if (new Date().getTime() - (stored.at || 0) > 5 * 60 * 1000) return null;
+    if (new Date().getTime() - (stored.at || 0) > 30 * 60 * 1000) return null;
 
     var payload = stored.payload;
     delete payload.eventCallback;
     delete payload.eventTimeout;
-    payload.is_replay = true;
-    payload.page_path = w.location.pathname;
-    payload.page_location = w.location.href;
+    payload.thank_you_location = w.location.href;
     w.dataLayer.push(payload);
     return payload;
   }
