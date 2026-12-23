@@ -214,9 +214,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </main>
 
     <!--
-      Safety net: replays `form_submitted` with the same lead_id only when the
-      landing page pushed it but GTM never confirmed its tags before the
-      redirect. A confirmed submission leaves nothing to replay.
+      Pushes the `form_submitted` event the landing page saved just before
+      redirecting here, once per lead, so the conversion tags fire on this
+      page and finish instead of being cut off by the redirect.
     -->
     <script src="../tracking.js"></script>
     <script>

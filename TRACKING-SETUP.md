@@ -12,7 +12,7 @@ neither is safe as a conversion trigger.
 
 Pages wired up: `/`, `/clear-aligner-24999`, `/clear-aligner-29999`,
 `/clear-aligners-24999`, `/dental-implant-10999`, `/dental-implant-14999`, `/implant-10999`, `/aligners-24999`, `/invisalign`,
-plus a replay safety net on `/thank-you`.
+with the event itself pushed on `/thank-you` (see "Redirect timing").
 
 ### Event payload
 
@@ -49,11 +49,21 @@ plus a replay safety net on `/thank-you`.
 
 ### Redirect timing
 
-The redirect to `/thank-you` waits for GTM's `eventCallback` (tags finished), or
-1.2s, whichever is first. If the callback never came, the payload is left in
-`sessionStorage` and `/thank-you` replays the identical event with the **same
-`lead_id`**. A confirmed submission leaves nothing to replay, so a lead is
-counted once — filter on `lead_id` if you ever see a duplicate.
+The event is pushed on **`/thank-you`**, not on the form page. Once the sheet
+confirms the lead, the form page saves the event to `sessionStorage` and
+redirects straight away. `/thank-you` then pushes `form_submitted` exactly once
+(the saved copy is deleted as it is read, so a reload fires nothing). Because
+that page stays open, every tag on the `form_submitted` trigger finishes and
+shows **Succeeded** in Tag Assistant, instead of "Still running" when the
+redirect cut it off.
+
+The event keeps the form page's `page_path` / `page_location` (where the lead
+came from) and adds `thank_you_location`. GTM's built-in Page URL / Page Path
+variables will read `/thank-you`, so don't add a page condition to the
+`form_submitted` trigger.
+
+If `sessionStorage` is unavailable, the form page pushes the event itself and
+waits up to 1.2 s for GTM's `eventCallback` before redirecting, as before.
 
 ---
 
