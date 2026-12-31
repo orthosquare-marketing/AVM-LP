@@ -31,7 +31,11 @@
       line('Phone Number', d.phone),
       line('Area & PIN Code', d.pin),
       line('Dental Concern (if any)'),
-      line('Preferred Date & Time')
+      line('Preferred Date & Time'),
+      '',
+      // Tells the team answering the shared WhatsApp that this chat is an
+      // AVMSmiles website lead, and from which page.
+      'Source: AVMSmiles website (' + location.hostname + location.pathname + ')'
     ].join('\n');
   }
 

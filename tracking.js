@@ -306,9 +306,91 @@
     return payload;
   }
 
+  /**
+   * Call and WhatsApp taps, counted once per visit.
+   *
+   * GTM's link-click trigger fires on every tap, so a visitor who taps Call
+   * three times is three phone conversions. This pushes `phone_call_lead` the
+   * first time a tel: link is tapped in the visit and `whatsapp_lead` the first
+   * time a WhatsApp link is tapped, each with a unique `contact_id`. Point the
+   * Google Ads call / WhatsApp conversion tags at these events (Transaction ID
+   * = contact_id) instead of the link-click trigger. Later taps in the same
+   * visit push nothing.
+   */
+  var CONTACT_KEY = "avm_contact_sent";
+  var contactMemory = {};
+
+  function contactMethod(href) {
+    href = String(href || "").toLowerCase();
+    if (href.indexOf("tel:") === 0) return "phone";
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|wa\.link)\//.test(href)) return "whatsapp";
+    return "";
+  }
+
+  function contactSent() {
+    try {
+      return JSON.parse(w.sessionStorage.getItem(CONTACT_KEY) || "{}") || {};
+    } catch (err) {
+      return contactMemory;
+    }
+  }
+
+  function rememberContact(sent) {
+    contactMemory = sent;
+    try {
+      w.sessionStorage.setItem(CONTACT_KEY, JSON.stringify(sent));
+    } catch (err) {
+      /* storage blocked: the in-page copy still stops repeats on this page */
+    }
+  }
+
+  function onContactTap(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var method = contactMethod(a.getAttribute("href"));
+    if (!method) return;
+
+    var sent = contactSent();
+    if (sent[method]) return;
+    var id = method + "-" + new Date().getTime().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 8);
+    sent[method] = id;
+    rememberContact(sent);
+
+    var params = new URLSearchParams(w.location.search);
+    var spot = a.closest("[data-location], header, nav, footer, form, section");
+    var event = {
+      event: method === "phone" ? "phone_call_lead" : "whatsapp_lead",
+      contact_method: method,
+      contact_id: id,
+      link_url: String(a.getAttribute("href")).split("?")[0],
+      link_location: spot
+        ? spot.getAttribute("data-location") || spot.id || spot.tagName.toLowerCase()
+        : "",
+      page_path: w.location.pathname,
+      page_location: w.location.href,
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_term: params.get("utm_term") || "",
+      utm_content: params.get("utm_content") || ""
+    };
+    var attribution = (w.AVMAttribution && w.AVMAttribution.get()) || {};
+    ((w.AVMAttribution && w.AVMAttribution.keys) || []).forEach(function (key) {
+      event[key] = attribution[key] || params.get(key) || "";
+    });
+    w.dataLayer.push(event);
+  }
+
+  // Capture phase, so it runs even if a page script stops the click bubbling.
+  d.addEventListener("click", onContactTap, true);
+  d.addEventListener("auxclick", onContactTap, true);
+
   w.AVMTracking = {
     eventName: EVENT_NAME,
     formSubmitted: formSubmitted,
-    replayPending: replayPending
+    replayPending: replayPending,
+    contactMethod: contactMethod
   };
 })(window, document);
